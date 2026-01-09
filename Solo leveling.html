@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLO LEVELING SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d;
+  --panel:rgba(20,30,60,0.55);
+  --neon:#4fd2ff;
+  --violet:#7b5cff;
+  --crimson:#ff3b3b;
+  --text:#e6f1ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Orbitron',sans-serif;
+  background:radial-gradient(circle at top,#0b1230,#05070d 70%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+.hidden{display:none}
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+/* SYSTEM AWAKENING */
+#awakening{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  animation:fadeIn 2s ease forwards;
+}
+#awakening h1{
+  letter-spacing:3px;
+  color:var(--neon);
+  animation:glow 2s infinite alternate;
+}
+#awakening p{opacity:.7}
+#enterBtn{
+  padding:14px 40px;
+  background:none;
+  border:2px solid var(--neon);
+  color:var(--neon);
+  font-size:1rem;
+  border-radius:30px;
+  box-shadow:0 0 20px rgba(79,210,255,.4);
+}
+#enterBtn:hover{background:var(--neon);color:#000}
+
+/* DASHBOARD */
+#dashboard{
+  padding:20px;
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.title{
+  font-size:1.4rem;
+  color:var(--violet);
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid rgba(79,210,255,.25);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 0 25px rgba(79,210,255,.1);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* PLAYER INFO */
+.progress{
+  height:10px;
+  background:#111;
+  border-radius:10px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:35%;
+  background:linear-gradient(90deg,var(--neon),var(--violet));
+}
+
+/* STATS */
+.stat{
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+}
+.stat button{
+  background:none;
+  border:1px solid var(--neon);
+  color:var(--neon);
+  padding:2px 8px;
+}
+
+/* QUESTS */
+.quest{
+  border-left:3px solid var(--violet);
+  padding-left:10px;
+  margin-bottom:10px;
+}
+.quest strong{color:var(--neon)}
+
+/* INVENTORY */
+.inventory{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.slot{
+  height:60px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.7rem;
+}
+.legendary{border-color:gold; box-shadow:0 0 10px gold}
+
+/* SHADOW ARMY */
+.shadow{
+  background:#000;
+  border:1px solid #222;
+  padding:8px;
+  margin:6px 0;
+  color:#777;
+}
+.shadow.unlocked{color:var(--violet); border-color:var(--violet)}
+
+/* ALERT */
+#alert{
+  position:fixed;
+  top:20px;right:20px;
+  background:var(--crimson);
+  padding:10px 18px;
+  border-radius:20px;
+  animation:slide 4s forwards;
+}
+
+@keyframes glow{from{text-shadow:0 0 5px var(--neon)}to{text-shadow:0 0 20px var(--neon)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slide{0%{transform:translateX(200%)}10%{transform:translateX(0)}90%{transform:translateX(0)}100%{transform:translateX(200%)}}
+
+@media(max-width:768px){
+  .inventory{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- SYSTEM AWAKENING -->
+<section id="awakening">
+  <h1>SYSTEM HAS AWAKENED</h1>
+  <p>PLAYER DETECTED</p>
+  <p>LOADING STATUS...</p>
+  <button id="enterBtn">ENTER SYSTEM</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+  <div class="header">
+    <div class="title">SOLO LEVELING SYSTEM</div>
+    <div>RANK: <span style="color:var(--neon)">E</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>PLAYER INFO</h3>
+      <p>Name: <strong contenteditable="true">Sung Jin-Woo</strong></p>
+      <p>Title: The One Who Levels Alone</p>
+      <p>Level: 27</p>
+      <div class="progress"><span></span></div>
+    </div>
+
+    <div class="panel">
+      <h3>STATS</h3>
+      <div class="stat">STR <span>45</span> <button>+</button></div>
+      <div class="stat">AGI <span>38</span> <button>+</button></div>
+      <div class="stat">END <span>41</span> <button>+</button></div>
+      <div class="stat">INT <span>29</span> <button>+</button></div>
+      <div class="stat">PER <span>33</span> <button>+</button></div>
+    </div>
+
+    <div class="panel">
+      <h3>QUESTS</h3>
+      <div class="quest"><strong>Daily Quest</strong><br>100 Push-ups<br>Reward: +3 STR</div>
+      <div class="quest"><strong>Emergency Quest</strong><br>Defeat Dungeon Boss<br>Reward: Skill Unlock</div>
+    </div>
+
+    <div class="panel">
+      <h3>INVENTORY</h3>
+      <div class="inventory">
+        <div class="slot">Sword</div>
+        <div class="slot legendary">Shadow Dagger</div>
+        <div class="slot">Potion</div>
+        <div class="slot">Artifact</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>SHADOW ARMY</h3>
+      <div class="shadow unlocked">Igris – Knight</div>
+      <div class="shadow">Tank – Locked</div>
+      <div class="shadow">Iron – Locked</div>
+    </div>
+  </div>
+</section>
+
+<div id="alert" class="hidden">LEVEL UP!</div>
+
+<script>
+const enterBtn=document.getElementById('enterBtn');
+const awakening=document.getElementById('awakening');
+const dashboard=document.getElementById('dashboard');
+const alertBox=document.getElementById('alert');
+
+enterBtn.onclick=()=>{
+  awakening.style.display='none';
+  dashboard.classList.remove('hidden');
+  setTimeout(()=>{
+    alertBox.classList.remove('hidden');
+    setTimeout(()=>alertBox.classList.add('hidden'),3500);
+  },1200);
+}
+</script>
+
+</body>
+</html>
